@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>云海遗歌 · AERLYTH</title><meta name="theme-color" content="#123653"><meta name="description" content="化身逐风信使，在浮空群岛寻找风钟，唤醒失落的鲸歌。原创 3D 网页冒险。">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="cover.webp"><link rel="preload" as="font" href="title.woff" type="font/woff" crossorigin><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="world" hidden>
+ <div id="sky"></div><canvas id="game" aria-label="云海遗歌三维冒险场景"></canvas><div id="shade"></div><div id="hurt"></div>
+ <section id="hud">
+ <div class="status"><div class="sigil"><img src="mark.svg" alt=""></div><div class="stats">
+ <div id="name">岚音<span id="place">初风屿</span></div><div class="meter hp"><i></i></div><div class="meter sp"><i></i></div></div></div>
+ <button id="quest" data-act="focus" title="朝向当前目标 F" aria-label="朝向当前目标"><b></b><span></span><i data-icon="focus"></i></button>
+ <div id="tools"><button data-act="shop" aria-label="风物商店" title="风物商店 B" class="round" data-icon="bag"></button><button data-act="pause" aria-label="暂停" title="暂停 Esc" class="round" data-icon="pause"></button></div>
+ <button id="map" data-act="map" title="群岛舆图 M" aria-label="群岛舆图"><canvas width="320" height="320" id="radar"></canvas></button>
+ <div id="cash"><i data-icon="gem"></i><span>0</span></div>
+ <div id="marker"><i></i><span></span></div><div id="boss"><span>蚀星 · 长夜之瞳</span><div class="meter"><i></i></div></div>
+ <div id="notice"></div><div id="location"></div><div id="enemyHud"></div><div id="tip"></div>
+ <button id="use" data-act="use" hidden><kbd>E</kbd><span></span></button>
+ <div id="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>拖动</kbd> 视角</span><span><kbd>空格</kbd> 跳跃 / 滑翔</span><span><kbd>J</kbd> 鸣击</span><span><kbd>Shift</kbd> 闪避</span><span><kbd>H</kbd> 治疗</span><span><kbd>F</kbd> 追踪</span><span><kbd>M</kbd> 地图</span></div>
+ <div id="touch"><div id="joy"><i></i></div><button data-act="jump" data-icon="wing" aria-label="跳跃或滑翔"></button><button data-act="hit" data-icon="strike" aria-label="鸣击"></button><button data-act="roll" data-icon="wind" aria-label="闪避"></button><button data-act="heal" data-icon="heal" aria-label="治疗"></button></div>
+ </section></main>
+<section id="title">
+ <div class="painting"></div><div id="motes"></div>
+ <div class="utilities"><button class="round" data-act="audio" data-icon="audio" title="声音" aria-label="声音"></button><button class="round" data-act="fullscreen" data-icon="full" title="全屏" aria-label="全屏"></button></div>
+ <div class="mast">
+ <svg class="crest" viewBox="0 0 420 98" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+ <defs><g id="plume"><path fill="currentColor" stroke="none" d="M201 65Q188 41 164 36T111 12Q122 32 157 40T201 65M191 60Q179 48 152 44Q141 42 127 34Q141 49 159 50Q177 51 191 60M183 60Q174 55 163 55L146 52Q156 61 183 60"/><path d="M207 73Q193 57 172 64T120 68T45 70M173 70Q160 77 147 75T108 71M217 34Q233 40 230 59M224 31L222 27M229 37L236 32M196 78Q200 84 207 85"/><path fill="currentColor" d="M71 68l-7 -3 -7 4 7 2zM120 61l2 -6 2 6 5 2-5 1-2 5-2-5-6-1zM172 30l1-4 1 4 3 1-3 1-1 4-1-4-3-1z"/></g></defs><use href="#plume"/><use href="#plume" transform="translate(420) scale(-1 1)"/>
+ <circle cx="210" cy="56" r="25" stroke-dasharray="42 6 18 12"/><path d="M210 5Q207 43 195 54Q206 66 210 92Q214 66 225 54Q213 43 210 5" fill="currentColor"/><path d="M210 37L204 54L210 65L216 54Z" fill="#1767a3"/><path d="M210 45L208 54L210 59L212 54Z" fill="currentColor"/></svg>
+ <h1>云海遗歌</h1><div class="latin"><i></i><span>AERLYTH</span><i></i></div>
+ <button id="begin" data-act="start" class="primary"><i></i><span>开始冒险</span><i></i></button>
+ <div class="secondary"><button data-act="help"><i data-icon="book"></i>冒险指南</button><em></em><button data-act="settings"><i data-icon="settings"></i>游戏设置</button></div>
+ </div>
+ <div class="version">AERLYTH <i></i> v1.0</div>
+</section>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelname"></section></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script></body></html>
